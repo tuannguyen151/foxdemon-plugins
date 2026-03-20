@@ -1,0 +1,17 @@
+{
+  "name": "nestjs-clean-arch",
+  "version": "1.0.0",
+  "description": "Development toolkit for NestJS Clean Architecture — workflows, agents, hooks, and rules for greenfield, brownfield, and bugfix scenarios.",
+  "author": {
+    "name": "foxdemon"
+  },
+  "keywords": [
+    "nestjs",
+    "clean-architecture",
+    "typescript",
+    "workflow",
+    "architecture",
+    "scaffolding",
+    "code-review"
+  ]
+}

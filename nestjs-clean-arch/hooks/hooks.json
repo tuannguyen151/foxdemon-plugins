@@ -1,0 +1,58 @@
+{
+  "description": "Automation hooks for NestJS Clean Architecture — context loading, dangerous command guarding, file formatting, and completion validation.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/load-project-context.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/guard-dangerous-bash.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/format-changed-files.sh",
+            "timeout": 30
+          },
+          {
+            "type": "prompt",
+            "prompt": "Look at the tool_input to find the file path that was just written. If the written file path matches the pattern `src/use-cases/**/*.use-case.ts`, then check whether a corresponding test file exists at `test/use-cases/` with the same relative path but ending in `.use-case.spec.ts`. Use the filesystem to check if the test file exists. If the test file does NOT exist, return a systemMessage reminding the developer to create it following the Arrange\u2192Act\u2192Assert pattern at the correct path. If the test file already exists or the written file is NOT a use-case file, return {\"continue\": true} with no message.",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Before approving the stop, review what was just implemented in this session. Check if any new use case files were created (files matching `src/use-cases/**/*.use-case.ts`). For each new use case file found, verify: (1) a corresponding test spec exists at `test/use-cases/`, (2) the use case is registered in a module under `src/modules/`. Also check if any new TypeORM entity files were created under `src/infrastructure/databases/postgresql/entities/` \u2014 if so, remind the user to run migration:generate if they haven't already. If critical items are missing (test files for new use cases), return {\"decision\": \"block\", \"reason\": \"Missing test files for newly created use cases: [list them]. Please create the tests before finishing.\"} Otherwise return {\"decision\": \"approve\"}.",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

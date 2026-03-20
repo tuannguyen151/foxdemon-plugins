@@ -1,0 +1,14 @@
+{
+  "name": "foxdemon-plugins",
+  "owner": {
+    "name": "foxdemon",
+    "email": "support@foxdemon.vn"
+  },
+  "plugins": [
+    {
+      "name": "nestjs-clean-arch",
+      "source": "./nestjs-clean-arch",
+      "description": "Comprehensive Claude Code plugin for NestJS Clean Architecture projects. Includes guided workflows (greenfield, brownfield, bugfix), architecture enforcement rules, scaffolding agents, auto-formatting hooks, and MCP integrations for code intelligence and library docs."
+    }
+  ]
+}
